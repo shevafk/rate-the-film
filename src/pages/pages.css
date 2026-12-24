@@ -1,0 +1,14 @@
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.filters input { flex: 1 1 220px; }
+select { padding: 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.card { text-decoration: none; color: inherit; }
+.card h2 { font-size: 1.15rem; margin: 8px 0 0; }
+.poster { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: var(--line); }
+.poster.detail { max-width: 260px; }
+.scores { display: flex; gap: 24px; }
+.score { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); }
+.score strong { font-size: 1.5rem; color: var(--text); }
+.score.bagus strong { color: #c62828; }
+.score.jelek strong { color: #5d7a1f; }
+.review { border-top: 1px solid var(--line); padding-block: 12px; }
