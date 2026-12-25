@@ -53,18 +53,24 @@ async function wajibLogin(req, res, next) {
 }
 const wajibAdmin = [wajibLogin, (req, res, next) =>
   req.user.role === 'admin' ? next() : res.status(403).json({ error: 'Khusus admin.' })]
-
 app.post('/api/daftar', async (req, res) => {
   const { username, password } = req.body ?? {}
+  const email = String(req.body?.email ?? '').trim().toLowerCase()
   if (!/^\w{3,40}$/.test(username ?? '') || typeof password !== 'string' || password.length < 8 || password.length > 72) {
     return res.status(400).json({ error: 'Username 3-40 huruf/angka/_, password 8-72 karakter.' })
   }
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Email wajib diisi dengan format yang benar.' })
+  }
   try {
-    const [h] = await db.execute('INSERT INTO users (username, password_hash) VALUES (?, ?)', [username, await bcrypt.hash(password, 10)])
+    const [h] = await db.execute(
+      'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
+      [username, email, await bcrypt.hash(password, 10)],
+    )
     res.status(201).json(sesi({ id: h.insertId, username, role: 'user' }))
   } catch (err) {
     if (err.code !== 'ER_DUP_ENTRY') throw err
-    res.status(409).json({ error: 'Username sudah dipakai.' })
+    res.status(409).json({ error: 'Username atau email sudah dipakai.' })
   }
 })
 

@@ -22,6 +22,7 @@ export default function Auth() {
       <h1>{mode === 'login' ? 'Login' : 'Daftar'}</h1>
       <form onSubmit={kirim}>
         <label>Username<input name="username" autoComplete="username" required /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" maxLength="254" required /></label>
         <label>Password<input name="password" type="password" minLength="8" maxLength="72" required /></label>
         {error && <p role="alert">{error}</p>}
         <button className="button">{mode === 'login' ? 'Login' : 'Daftar'}</button>
